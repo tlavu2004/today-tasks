@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Today Tasks</title>
+  <link rel="stylesheet" href="/web/style.css">
+  <script defer src="/web/app.js"></script>
+</head>
+<body>
+  <main>
+    <header><b><i>✓</i> Today Tasks</b><time></time></header>
+    <section>
+      <div class="sun"></div>
+      <h1>Việc hôm nay</h1>
+      <div id="summary">Đang tải…</div>
+      <progress value="0" max="1" aria-label="Tiến độ"></progress>
+    </section>
+    <form id="add">
+      <input required maxlength="200" placeholder="Bạn muốn làm gì?" aria-label="Tên công việc">
+      <button class="primary">＋ Thêm</button>
+    </form>
+    <nav aria-label="Lọc công việc">
+      <button aria-pressed="true">Tất cả</button>
+      <button aria-pressed="false">Chưa xong</button>
+      <button aria-pressed="false">Đã xong</button>
+    </nav>
+    <div role="alert"></div>
+    <ul></ul>
+    <p id="empty" hidden></p>
+    <template>
+      <li>
+        <label><input type="checkbox"><span></span></label>
+        <button class="edit">Sửa</button>
+        <button class="delete">Xóa</button>
+      </li>
+    </template>
+  </main>
+</body>
+</html>
