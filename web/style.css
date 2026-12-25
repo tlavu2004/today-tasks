@@ -1,0 +1,42 @@
+* { box-sizing: border-box }
+body { margin:0; background:#f6f7f2; color:#183f38; font:16px/1.5 "Segoe UI",sans-serif }
+main { width:min(720px,92%); margin:4vh auto }
+header, b, form, nav, li, label { display:flex; align-items:center; gap:10px }
+header { justify-content:space-between; margin-bottom:26px }
+b { font-size:20px; letter-spacing:-.6px }
+i { background:#166753; color:white; border-radius:10px; width:34px; text-align:center; line-height:34px }
+time { color:#536c65; font-size:14px; text-transform:capitalize }
+section { isolation:isolate; overflow:hidden; position:relative; background:#d8eee0; padding:32px; border-radius:24px }
+.sun { position:absolute; right:11%; top:16%; width:110px; height:110px; border-radius:50%; background:#ffbe57; z-index:-2 }
+section::before, section::after { content:""; position:absolute; z-index:-1; width:70%; height:115%; border-radius:50%; right:-24%; top:48%; background:#70b496; transform:rotate(-15deg) }
+section::after { right:-1%; top:76%; width:52%; transform:rotate(12deg); background:#247561 }
+h1 { margin:0 0 8px; font-size:clamp(26px,5vw,40px); letter-spacing:-1.4px }
+progress { display:block; margin-top:18px; width:44%; height:8px; accent-color:#166753; border:none; border-radius:8px; overflow:hidden }
+progress::-webkit-progress-bar { background:#fff9 }
+progress::-webkit-progress-value { background:#166753 }
+form, ul, #empty { padding:10px; background:white; border:1px solid #dee5dd; border-radius:16px }
+form { margin:20px 0 }
+input,button { font:inherit; color:inherit }
+input:not([type=checkbox]) { min-width:0; flex:1; border:none; padding:10px }
+button { cursor:pointer; background:none; border:none; border-radius:10px; font-size:14px; font-weight:600; padding:9px 12px }
+button:hover { background:#edf3ee }
+.primary, [aria-pressed=true] { color:white; background:#166753 }
+.primary { padding:12px 20px }
+.primary:hover { background:#104f40 }
+ul { list-style:none; padding:0 }
+ul:empty { display:none }
+li { padding:14px }
+li + li { border-top:1px solid #edf0ec }
+label { flex:1; cursor:pointer; overflow-wrap:anywhere; min-width:0 }
+input[type=checkbox] { flex:none; width:20px; height:20px; accent-color:#166753 }
+:checked + span { text-decoration:line-through; color:#69817a }
+.delete, [role=alert] { color:#ad4039 }
+#empty { text-align:center; color:#536c65; padding:40px 12px }
+@media(max-width:520px) {
+  section { padding:20px }
+  .sun { width:68px; height:68px; right:6% }
+  time { font-size:12px }
+  li,button { padding:8px }
+  nav,li { gap:4px }
+  .primary { padding:10px }
+}
