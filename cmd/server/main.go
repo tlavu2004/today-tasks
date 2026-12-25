@@ -30,6 +30,7 @@ func main() {
 	handler.Register(r, service.Tasks{Tasks: store})
 	r.StaticFile("/", "web/index.html")
 	r.Static("/web", "web")
+	r.Static("/docs", "docs")
 	if err := r.Run("127.0.0.1:8080"); err != nil {
 		log.Print(err)
 	}
