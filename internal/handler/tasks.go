@@ -6,56 +6,67 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/tlavu2004/today-tasks/internal/model"
 	"github.com/tlavu2004/today-tasks/internal/service"
+	"net/http"
 	"strconv"
 )
 
+type errorResponse struct {
+	Message string `json:"error"`
+}
+
+func writeError(c *gin.Context, status int, message string) {
+	c.JSON(status, errorResponse{Message: message})
+}
+
 func respond(c *gin.Context, status int, data any, err error) {
 	switch {
+	case err == nil && status == http.StatusNoContent:
+		c.Status(status)
 	case err == nil:
 		c.JSON(status, data)
 	case errors.Is(err, sql.ErrNoRows):
-		c.JSON(404, gin.H{"error": "Không tìm thấy công việc."})
+		writeError(c, http.StatusNotFound, "Không tìm thấy công việc.")
 	case errors.Is(err, service.ErrInvalid):
-		c.JSON(400, gin.H{"error": err.Error()})
+		writeError(c, http.StatusBadRequest, err.Error())
 	default:
 		c.Error(err)
-		c.JSON(500, gin.H{"error": "Không thể truy cập dữ liệu."})
+		writeError(c, http.StatusInternalServerError, "Không thể truy cập dữ liệu.")
 	}
 }
 
 func Register(r *gin.Engine, s service.Tasks) {
 	r.GET("/tasks", func(c *gin.Context) {
 		tasks, err := s.List()
-		respond(c, 200, tasks, err)
+		respond(c, http.StatusOK, tasks, err)
 	})
 	r.POST("/tasks", func(c *gin.Context) {
 		var input struct {
 			Title string `json:"title"`
 		}
 		if c.ShouldBindJSON(&input) != nil {
-			respond(c, 400, nil, service.ErrInvalid)
+			respond(c, http.StatusBadRequest, nil, service.ErrInvalid)
 			return
 		}
 		task, err := s.Create(input.Title)
-		respond(c, 201, task, err)
+		respond(c, http.StatusCreated, task, err)
 	})
 	change := func(c *gin.Context) {
 		id, err := strconv.ParseInt(c.Param("id"), 10, 64)
 		if err != nil || id <= 0 {
-			c.JSON(400, gin.H{"error": "ID không hợp lệ."})
+			writeError(c, http.StatusBadRequest, "ID không hợp lệ.")
 			return
 		}
 		if c.Request.Method == "DELETE" {
-			respond(c, 204, nil, s.Delete(id))
+			respond(c, http.StatusNoContent, nil, s.Delete(id))
 			return
 		}
 		var input model.Changes
 		if c.ShouldBindJSON(&input) != nil {
-			respond(c, 400, nil, service.ErrInvalid)
+			respond(c, http.StatusBadRequest, nil, service.ErrInvalid)
 			return
 		}
 		task, err := s.Update(id, input)
-		respond(c, 200, task, err)
+		respond(c, http.StatusOK, task, err)
 	}
 	r.PATCH("/tasks/:id", change)
 	r.DELETE("/tasks/:id", change)
